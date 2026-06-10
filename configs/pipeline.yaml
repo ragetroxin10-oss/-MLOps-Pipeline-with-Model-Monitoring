@@ -1,0 +1,26 @@
+project:
+  name: churn-mlops
+  experiment_name: churn-classifier
+
+data:
+  target: churned
+  reference_sample_rows: 1000
+  random_seed: 42
+
+training:
+  learning_rate: 0.08
+  epochs: 900
+  l2_penalty: 0.001
+  validation_size: 0.2
+  test_size: 0.2
+  decision_threshold: 0.5
+
+registry:
+  root: models/registry
+  production_dir: models/production
+
+monitoring:
+  output_dir: reports/drift
+  psi_threshold: 0.2
+  min_drifted_columns: 2
+
